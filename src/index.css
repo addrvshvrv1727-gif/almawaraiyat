@@ -2086,3 +2086,26 @@ body {
   text-align: center;
   opacity: 0.6;
 }
+:root {
+--bg-void: #070505;
+--bg-surface: #100a0a;
+--bg-elevated: #170d0d;
+--bg-hover: #221010;
+--accent-amber: #c1121f;
+--accent-amber-bright: #e5383b;
+--accent-amber-soft: rgba(193,18,31,0.16);
+--border-amber: rgba(193,18,31,0.4);
+--ma-bg: #070505;
+--ma-gold: #c1121f;
+--ma-gold-light: #ff5a5f;
+--ma-border: rgba(193,18,31,0.25);
+}
+.btn-primary,
+.btn-primary:hover:not(:disabled) {
+background: linear-gradient(135deg, #a4161a, #660708) !important;
+color: #fff !important;
+}
+.navbar::after {
+background: linear-gradient(90deg, transparent, #c1121f, transparent);
+}
+::-webkit-scrollbar-thumb { background: #660708; }
