@@ -1,3 +1,4 @@
+import Rating from '../components/Rating';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -310,6 +311,7 @@ export default function StoryReaderPage() {
         </div>
       </div>
 
+ <Rating key={story.id} storyId={story.id} />  
       {/* Related Stories */}
       {related.length > 0 && (
         <section className="section" style={{ paddingTop: '1.5rem' }}>
