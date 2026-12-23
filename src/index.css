@@ -1788,3 +1788,25 @@ to { transform: translateX(18%); }
 @media (prefers-reduced-motion: reduce) {
 .hero::before, .hero::after { animation: none; }
 }
+body::after {
+content: "";
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 9998;
+background:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='70'%3E%3Cpath fill='%238a0303' d='M0 0H120V6Q110 6 108 22Q104 42 100 22Q96 8 80 10Q72 12 70 40Q66 68 61 40Q58 10 40 9Q30 8 28 25Q24 38 21 22Q18 7 0 6Z'/%3E%3C/svg%3E") top left / 120px 70px repeat-x,
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='180'%3E%3Cpath fill='black' d='M20 180Q30 110 38 80Q25 50 18 15Q40 35 48 48Q60 40 72 48Q80 35 102 15Q95 50 82 80Q90 110 100 180Z'/%3E%3Cellipse cx='49' cy='68' rx='6' ry='3' fill='red'/%3E%3Cellipse cx='71' cy='68' rx='6' ry='3' fill='red'/%3E%3C/svg%3E") bottom left / 110px 165px no-repeat,
+radial-gradient(ellipse, transparent 55%, rgba(120,0,0,0.35));
+opacity: 0.75;
+}
+.btn svg, .navbar svg {
+filter: drop-shadow(0 3px 2px #b00000);
+}
+.btn-primary {
+background-color: #8a0303;
+color: #fff;
+box-shadow: 0 6px 20px rgba(176,0,0,0.6);
+}
+.btn-primary:hover:not(:disabled) { background-color: #a80505; }
+.section-title { text-shadow: 0 3px 0 #6b0000, 0 0 18px rgba(176,0,0,0.6); }
