@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
 /* ==========================================================================
    الماورائيات — Atmospheric Literary Horror Design System
    Vanilla CSS | Native RTL | Obsidian + Warm Lantern Amber + Antique Bone
@@ -1726,603 +1727,195 @@ button {
   .reader-article p {
     text-align: right;
   }
+}      
+/* ==========================================================
+   ثيم الرعب (جن ودم + قراءة مريحة + انتقالات أيقونات)
+   مخصّص ليتفوق على ستايل موقعك الحالي
+   ========================================================== */
+
+html,
+body {
+  background-color: #0a0708 !important;
+  color: #ebe3d6 !important;
+  font-family: "Cairo", "Segoe UI", Tahoma, sans-serif !important;
+  line-height: 1.95 !important;
+  overflow-x: hidden;
+  position: relative;
 }
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>معاينة ثيم الرعب — جن ودم</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <style>
-    /* ============================================================
-       ثيم الرعب العربي: ليلٌ مسكون ودماء هادئة
-       مريح للقراءة | ضباب جن | قطرات دم | انتقالات سلسة بين الأيقونات
-       ============================================================ */
-    :root {
-      --bg-abyss: #0a0708;
-      --bg-surface: #130e10;
-      --bg-elevated: #1b1316;
-      --bg-card-glass: rgba(20, 14, 16, 0.88);
 
-      --text-primary: #ebe3d6;      /* عظمي دافئ مريح جداً للعين */
-      --text-secondary: #b8a89f;    /* رمادي رملي هادئ */
-      --text-muted: #7f6f6a;
-
-      --blood-bright: #c41e2a;      /* دم طازج للإضاءة والأيقونات */
-      --blood-core: #8f0f1a;        /* دم داكن أساسي */
-      --blood-deep: #4a060b;        /* دم متخثر للظلال */
-      --blood-glow: rgba(196, 30, 42, 0.42);
-      --ghost-mist: rgba(208, 198, 188, 0.08);
-      --candle-amber: rgba(212, 140, 74, 0.14);
-
-      --border-subtle: rgba(143, 15, 26, 0.28);
-      --border-blood: rgba(196, 30, 42, 0.55);
-
-      --font-body: "Cairo", "Segoe UI", "Tahoma", "Noto Sans Arabic", sans-serif;
-      --font-display: "Amiri", "Aref Ruqaa", "Traditional Arabic", "Georgia", serif;
-
-      --ease-haunt: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-jinn: cubic-bezier(0.68, -0.35, 0.27, 1.35);
-      --horror-intensity: 1;
-    }
-
-    body[data-intensity="calm"] { --horror-intensity: 0.35; }
-    body[data-intensity="normal"] { --horror-intensity: 1; }
-    body[data-intensity="extreme"] { --horror-intensity: 1.55; }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scrollbar-width: thin;
-      scrollbar-color: var(--blood-core) var(--bg-abyss);
-    }
-
-    ::-webkit-scrollbar { width: 10px; }
-    ::-webkit-scrollbar-track { background: #070405; }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #3a0408 0%, #8f0f1a 55%, #c41e2a 100%);
-      border-radius: 999px;
-      border: 2px solid #070405;
-      box-shadow: 0 0 12px var(--blood-glow);
-    }
-
-    ::selection {
-      background: var(--blood-core);
-      color: #fff3e8;
-    }
-
-    body {
-      margin: 0;
-      direction: rtl;
-      background-color: var(--bg-abyss);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.9;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(110, 12, 20, 0.32), transparent 65%),
-        radial-gradient(ellipse 60% 45% at 12% 85%, rgba(65, 8, 14, 0.28), transparent 70%),
-        radial-gradient(ellipse 55% 40% at 88% 45%, rgba(38, 18, 22, 0.35), transparent 70%);
-    }
-
-    /* ===== طبقة الضباب والأطياف (الجن) ===== */
-    .jinn-atmosphere {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-      opacity: calc(0.85 * var(--horror-intensity));
-      transition: opacity 0.6s ease;
-    }
-
-    .mist-layer {
-      position: absolute;
-      inset: -30%;
-      background:
-        radial-gradient(ellipse 40% 24% at 25% 35%, rgba(185, 170, 162, 0.08), transparent 70%),
-        radial-gradient(ellipse 45% 28% at 72% 60%, rgba(143, 15, 26, 0.14), transparent 72%),
-        radial-gradient(ellipse 35% 20% at 50% 80%, rgba(160, 148, 140, 0.07), transparent 65%);
-      filter: blur(28px);
-      animation: mistDrift 24s ease-in-out infinite alternate;
-    }
-
-    .mist-layer--second {
-      animation: mistDriftReverse 32s ease-in-out infinite alternate;
-      opacity: 0.7;
-    }
-
-    @keyframes mistDrift {
-      0% { transform: translate3d(-4%, -2%, 0) scale(1); }
-      50% { transform: translate3d(5%, 3%, 0) scale(1.06); }
-      100% { transform: translate3d(-2%, 5%, 0) scale(1.02); }
-    }
-
-    @keyframes mistDriftReverse {
-      0% { transform: translate3d(4%, 3%, 0) scale(1.04); }
-      50% { transform: translate3d(-5%, -2%, 0) scale(1); }
-      100% { transform: translate3d(3%, -4%, 0) scale(1.08); }
-    }
-
-    /* هالة نبض الدم على حواف الشاشة */
-    .blood-vignette {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.88), inset 0 0 65px rgba(95, 8, 16, 0.28);
-      animation: bloodHeartbeat 4.2s ease-in-out infinite;
-      opacity: clamp(0.35, calc(0.9 * var(--horror-intensity)), 1);
-    }
-
-    @keyframes bloodHeartbeat {
-      0%, 100% { box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(95, 8, 16, 0.2); }
-      14% { box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.85), inset 0 0 95px rgba(150, 14, 24, 0.42); }
-      28% { box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.88), inset 0 0 55px rgba(110, 10, 18, 0.28); }
-      42% { box-shadow: inset 0 0 118px rgba(0, 0, 0, 0.82), inset 0 0 110px rgba(168, 16, 28, 0.48); }
-      65% { box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.9), inset 0 0 42px rgba(95, 8, 16, 0.22); }
-    }
-
-    /* شبح الجني العابر في الخلفية */
-    .jinn-silhouette {
-      position: fixed;
-      top: 12%;
-      left: -260px;
-      width: 240px;
-      height: 460px;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0;
-      filter: blur(2px) drop-shadow(0 0 24px rgba(196, 30, 42, 0.22));
-      animation: jinnPass 19s ease-in-out infinite;
-    }
-
-    body[data-intensity="calm"] .jinn-silhouette {
-      display: none;
-    }
-
-    body[data-intensity="extreme"] .jinn-silhouette {
-      animation-duration: 9.5s;
-    }
-
-    .jinn-eye {
-      fill: #ff2a39;
-      filter: drop-shadow(0 0 8px #ff1a2b);
-      animation: eyeBlink 4.6s infinite;
-    }
-
-    @keyframes jinnPass {
-      0%, 62%, 100% { opacity: 0; transform: translateX(0) scale(0.95); }
-      72% { opacity: calc(0.32 * var(--horror-intensity)); transform: translateX(48vw) scale(1.04); }
-      80% { opacity: calc(0.18 * var(--horror-intensity)); transform: translateX(52vw) translateY(-10px) scale(1.02); }
-      88% { opacity: 0; transform: translateX(118vw) scale(0.9); }
-    }
-
-    @keyframes eyeBlink {
-      0%, 44%, 48%, 90%, 94%, 100% { opacity: 1; transform: scaleY(1); }
-      46%, 92% { opacity: 0.1; transform: scaleY(0.15); }
-    }
-
-    /* قطرات الدم المتساقطة من الحافة العلوية */
-    .blood-drip-bar {
-      position: relative;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--blood-deep) 15%, var(--blood-bright) 50%, var(--blood-deep) 85%, transparent);
-      box-shadow: 0 2px 16px var(--blood-glow);
-    }
-
-    .drip {
-      position: absolute;
-      top: 1px;
-      width: 6px;
-      background: linear-gradient(180deg, #4a060b, #a81320 65%, #d92634);
-      border-radius: 0 0 999px 999px;
-      box-shadow: 0 3px 10px rgba(196, 30, 42, 0.55);
-      transform-origin: top center;
-      animation: dripStretch 5.5s ease-in-out infinite;
-    }
-
-    .drip--1 { right: 12%; height: 22px; animation-delay: 0s; width: 5px; }
-    .drip--2 { right: 27%; height: 38px; animation-delay: 1.4s; width: 7px; }
-    .drip--3 { right: 52%; height: 28px; animation-delay: 2.8s; width: 6px; }
-    .drip--4 { right: 74%; height: 46px; animation-delay: 0.7s; width: 7px; }
-    .drip--5 { right: 89%; height: 19px; animation-delay: 3.3s; width: 4px; }
-
-    .drip::after {
-      content: "";
-      position: absolute;
-      bottom: -4px;
-      left: 50%;
-      width: 8px;
-      height: 8px;
-      margin-left: -4px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ff4757, #8f0f1a 70%);
-      animation: dropFall 5.5s ease-in infinite;
-      animation-delay: inherit;
-      opacity: 0;
-    }
-
-    @keyframes dripStretch {
-      0%, 100% { transform: scaleY(0.72); }
-      45% { transform: scaleY(1.18); }
-      60% { transform: scaleY(0.95); }
-    }
-
-    @keyframes dropFall {
-      0%, 40% { transform: translateY(0) scale(0.7); opacity: 0; }
-      48% { transform: translateY(2px) scale(1); opacity: 0.95; }
-      78% { transform: translateY(90px) scale(0.6); opacity: 0.5; }
-      90%, 100% { transform: translateY(130px) scale(0.2); opacity: 0; }
-    }
-
-    /* ===== شريط الأيقونات مع مؤثرات الانتقال السلسة ===== */
-    .haunted-nav {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 8px;
-      background: rgba(16, 10, 12, 0.9);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      backdrop-filter: blur(14px);
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(235, 227, 214, 0.06);
-      overflow-x: auto;
-    }
-
-    /* المؤشر المتحرك بين الأيقونات (بركة دم متوهجة) */
-    .nav-indicator {
-      position: absolute;
-      top: 8px;
-      height: calc(100% - 16px);
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(143, 15, 26, 0.52), rgba(74, 6, 11, 0.72));
-      border: 1px solid rgba(214, 48, 58, 0.58);
-      box-shadow:
-        0 0 24px rgba(196, 30, 42, 0.36),
-        inset 0 0 18px rgba(255, 60, 70, 0.14);
-      transition:
-        transform 0.52s var(--ease-jinn),
-        width 0.44s var(--ease-haunt);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .nav-icon-btn {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 15px;
-      border-radius: 14px;
-      border: 0;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.32s var(--ease-haunt), transform 0.35s var(--ease-jinn);
-    }
-
-    .nav-icon-wrap {
-      position: relative;
-      width: 22px;
-      height: 22px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.42s var(--ease-jinn), filter 0.35s ease;
-    }
-
-    /* صدى الجني عند التمرير على الأيقونة */
-    .nav-icon-wrap::before,
-    .nav-icon-wrap::after {
-      content: "";
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(196, 30, 42, 0.38), transparent 70%);
-      opacity: 0;
-      transform: scale(0.45);
-      transition: opacity 0.35s ease, transform 0.48s var(--ease-haunt);
-      pointer-events: none;
-    }
-
-    .nav-icon-wrap::after {
-      inset: -2px;
-      border: 1px solid rgba(214, 48, 58, 0.5);
-      background: transparent;
-    }
-
-    .nav-icon-btn:hover {
-      color: #fff1e6;
-      transform: translateY(-2px);
-    }
-
-    .nav-icon-btn:hover .nav-icon-wrap {
-      transform: scale(1.22) rotate(-6deg);
-      filter: drop-shadow(0 0 10px rgba(255, 56, 70, 0.85));
-      animation: iconPossess 0.45s ease;
-    }
-
-    .nav-icon-btn:hover .nav-icon-wrap::before {
-      opacity: 1;
-      transform: scale(1.25);
-    }
-
-    .nav-icon-btn:hover .nav-icon-wrap::after {
-      opacity: 0.9;
-      transform: scale(1.45);
-    }
-
-    .nav-icon-btn.active {
-      color: #fff6ee;
-    }
-
-    .nav-icon-btn.active .nav-icon-wrap {
-      color: #ff4d5a;
-      transform: scale(1.16);
-      filter: drop-shadow(0 0 12px rgba(255, 45, 62, 0.9));
-    }
-
-    @keyframes iconPossess {
-      0% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.28) rotate(-10deg) translateX(-1px); }
-      50% { transform: scale(1.15) rotate(8deg) translateX(2px); }
-      75% { transform: scale(1.24) rotate(-4deg); }
-      100% { transform: scale(1.22) rotate(-6deg); }
-    }
-
-    /* ===== انتقال المحتوى عند التبديل بين الأيقونات ===== */
-    .tab-panel {
-      animation: panelSummon 0.52s var(--ease-haunt) both;
-    }
-
-    @keyframes panelSummon {
-      0% {
-        opacity: 0;
-        transform: translateY(18px) scale(0.985);
-        filter: blur(5px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
-    }
-
-    /* ===== البطاقات والعناوين المريحة للقراءة ===== */
-    .horror-card {
-      position: relative;
-      background: var(--bg-card-glass);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      overflow: hidden;
-      backdrop-filter: blur(12px);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.58),
-        inset 0 1px 0 rgba(235, 227, 214, 0.05);
-      transition: transform 0.4s var(--ease-haunt), border-color 0.4s ease, box-shadow 0.4s ease;
-    }
-
-    .horror-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-blood);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.72),
-        0 0 32px rgba(143, 15, 26, 0.24);
-    }
-
-    .horror-title {
-      font-family: var(--font-display);
-      letter-spacing: 0.01em;
-      color: #f6ede2;
-      text-shadow:
-        0 2px 18px rgba(196, 30, 42, 0.42),
-        0 0 2px rgba(196, 30, 42, 0.65);
-      animation: candleFlicker 6.5s infinite;
-    }
-
-    .horror-title:hover {
-      animation: titleGlitch 0.36s steps(2, end);
-    }
-
-    @keyframes candleFlicker {
-      0%, 100% { opacity: 1; text-shadow: 0 2px 18px rgba(196, 30, 42, 0.42); }
-      48% { opacity: 0.96; }
-      50% { opacity: 0.78; text-shadow: 0 2px 26px rgba(220, 35, 50, 0.7); }
-      52% { opacity: 0.98; }
-      84% { opacity: 0.9; }
-      86% { opacity: 1; }
-    }
-
-    @keyframes titleGlitch {
-      0% { transform: translate(0); text-shadow: -2px 0 #c41e2a, 2px 0 #3f4654; }
-      33% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ff2a39, -2px 0 #5b6475; }
-      66% { transform: translate(2px, -1px); text-shadow: -1px 0 #8f0f1a, 1px 0 #ebe3d6; }
-      100% { transform: translate(0); }
-    }
-
-    /* نص مريح جداً للقراءة */
-    .story-prose {
-      max-width: 68ch;
-      color: var(--text-primary);
-      font-size: 16.5px;
-      line-height: 2.02;
-      text-wrap: pretty;
-    }
-
-    .story-quote {
-      border-right: 3px solid var(--blood-bright);
-      padding: 12px 18px;
-      margin: 18px 0;
-      background: linear-gradient(90deg, transparent, rgba(143, 15, 26, 0.14));
-      color: #f3e4d8;
-      border-radius: 8px 0 0 8px;
-      font-family: var(--font-display);
-      font-size: 19px;
-      line-height: 1.85;
-    }
-
-    /* زر بمسحة دم عند التمرير */
-    .blood-btn {
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-      border: 1px solid var(--border-blood);
-      background: rgba(95, 10, 18, 0.45);
-      color: #f7ece2;
-      border-radius: 12px;
-      padding: 9px 18px;
-      font-family: var(--font-body);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.3s ease;
-    }
-
-    .blood-btn::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(135deg, #b81926, #6e0811);
-      transform: translateY(102%);
-      transition: transform 0.38s var(--ease-haunt);
-    }
-
-    .blood-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 26px rgba(196, 30, 42, 0.45);
-    }
-
-    .blood-btn:hover::before {
-      transform: translateY(0);
-    }
-
-    /* رجفة الجني التفاعلية */
-    .shake-now {
-      animation: jinnShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-    }
-
-    @keyframes jinnShake {
-      0%, 100% { transform: translate(0, 0); filter: none; }
-      15% { transform: translate(-6px, 2px); filter: contrast(1.35) saturate(1.5); }
-      30% { transform: translate(7px, -3px); filter: hue-rotate(-14deg) brightness(0.8); }
-      45% { transform: translate(-5px, -2px); filter: contrast(1.6) saturate(1.8); }
-      60% { transform: translate(5px, 3px); filter: brightness(1.15); }
-      75% { transform: translate(-2px, 1px); }
-    }
-
-    .intensity-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid rgba(184, 168, 159, 0.22);
-      background: rgba(25, 16, 19, 0.7);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .intensity-pill.active,
-    .intensity-pill:hover {
-      color: #fff4ec;
-      border-color: var(--blood-bright);
-      background: rgba(143, 15, 26, 0.5);
-      box-shadow: 0 0 14px rgba(196, 30, 42, 0.28);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
-</head>
-<body data-intensity="normal">
-  <!-- خلفية الضباب والأطياف -->
-  <div class="jinn-atmosphere" aria-hidden="true">
-    <div class="mist-layer"></div>
-    <div class="mist-layer mist-layer--second"></div>
-  </div>
-
-  <!-- شبح جني عابر بأعين حمراء متوهجة -->
-  <svg class="jinn-silhouette" viewBox="0 0 220 420" aria-hidden="true">
-    <defs>
-      <linearGradient id="jinnBody" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#050304" stop-opacity="0.92" />
-        <stop offset="65%" stop-color="#18080b" stop-opacity="0.65" />
-        <stop offset="100%" stop-color="#0a0708" stop-opacity="0" />
-      </linearGradient>
-    </defs>
-    <path fill="url(#jinnBody)" d="M110 22 C75 22 58 55 62 94 C44 128 22 162 28 214 C36 270 52 290 42 350 C34 388 26 410 42 420 L178 420 C192 405 182 370 174 335 C166 286 186 266 192 208 C196 156 172 126 158 94 C162 54 146 22 110 22 Z"/>
-    <path fill="url(#jinnBody)" d="M72 48 L52 6 L84 32 Z M148 48 L168 6 L136 32 Z"/>
-    <ellipse class="jinn-eye" cx="92" cy="82" rx="7" ry="4"/>
-    <ellipse class="jinn-eye" cx="128" cy="82" rx="7" ry="4"/>
-  </svg>
-
-  <!-- هالة نبض الدم -->
-  <div class="blood-vignette" aria-hidden="true"></div>
-
-  <!-- قطرات الدم العلوية -->
-  <div class="blood-drip-bar" aria-hidden="true">
-    <span class="drip drip--1"></span>
-    <span class="drip drip--2"></span>
-    <span class="drip drip--3"></span>
-    <span class="drip drip--4"></span>
-    <span class="drip drip--5"></span>
-  </div>
-
-  <!-- المحتوى الرئيسي -->
-  <main id="appShell" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-    <!-- شريط التحكم السريع -->
-    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[rgba(143,15,26,0.28)]">
-      <div>
-        <h1 class="horror-title text-3xl sm:text-4xl font-bold leading-tight">
-          مخطوطة الليل المسكون
-        </h1>
-        <p class="text-xs sm:text-sm text-[#b8a89f] mt-1">
-          معاينة حية لثيم الرعب: ضباب جن، قطرات دم، قراءة مريحة، وانتقالات سلسة بين الأيقونات
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs text-[#9c8c85]">شدة الرعب:</span>
-        <button class="intensity-pill" data-set-intensity="calm">هادئ للقراءة</button>
-        <button class="intensity-pill active" data-set-intensity="normal">رعب متوازن</button>
-        <button class="intensity-pill" data-set-intensity="extreme">رعب أقصى</button>
-      </div>
-    </div>
-
-    <!-- شريط الأيقونات المتفاعل -->
-    <nav class="haunted-nav" id="hauntedNav" aria-label="التنقل الرئيسي">
-      <div class="nav-indicator" id="navIndicator"></div>
-
-      <button class="nav-icon-btn active" data-tab="stories">
-        <span class="nav-icon-wrap">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2c2.5 3.5 5 5.6 5 10a5 5 0 1 1-10 0c0-3.2 1.7-5.5 3.5-7.4-.2 2.2 1.3 3.4 2.5 3.4C13.5 6 12.8 4 12 2z"/>
-          </svg>
-        </span>
-        <span>قصص الجن</span>
-      </button>
-
-      <button class="nav-icon-btn" data-tab="blood">
-        <span class="nav-icon-wrap">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin=
+/* ضباب الجن المتحرك في الخلفية */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 24% at 25% 35%, rgba(185, 170, 162, 0.09), transparent 70%),
+    radial-gradient(ellipse 48% 30% at 72% 58%, rgba(155, 14, 24, 0.16), transparent 72%),
+    radial-gradient(ellipse 36% 22% at 50% 82%, rgba(160, 148, 140, 0.08), transparent 65%);
+  filter: blur(28px);
+  animation: jinnMistDrift 24s ease-in-out infinite alternate;
+}
+
+/* هالة نبض الدم على أطراف الشاشة */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.88), inset 0 0 58px rgba(130, 10, 20, 0.34);
+  animation: bloodHeartbeat 4.2s ease-in-out infinite;
+}
+
+@keyframes jinnMistDrift {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(5%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-2%, 5%, 0) scale(1.02); }
+}
+
+@keyframes bloodHeartbeat {
+  0%, 100% { box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.9), inset 0 0 42px rgba(95, 8, 16, 0.24); }
+  18% { box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.82), inset 0 0 105px rgba(175, 16, 28, 0.46); }
+  36% { box-shadow: inset 0 0 125px rgba(0, 0, 0, 0.88), inset 0 0 55px rgba(110, 10, 18, 0.3); }
+  52% { box-shadow: inset 0 0 108px rgba(0, 0, 0, 0.8), inset 0 0 115px rgba(185, 18, 30, 0.5); }
+}
+
+/* شريط تمرير دموي */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #8f0f1a #0a0708;
+}
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #070405; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3a0408, #8f0f1a 55%, #c41e2a);
+  border-radius: 999px;
+  border: 2px solid #070405;
+}
+
+/* تدرج الـ Hero بلمسة دموية مظلمة */
+.hero {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 5, 8, 0.52) 0%,
+    rgba(38, 6, 11, 0.78) 52%,
+    rgba(10, 7, 8, 0.98) 100%
+  ) !important;
+  box-shadow: inset 0 -40px 80px rgba(143, 15, 26, 0.18);
+}
+
+/* العناوين: وميض شمعة خفيف ومس رعبي عند التمرير */
+h1, h2, h3, .section-header h2, .section-header h3 {
+  font-family: "Amiri", "Traditional Arabic", Georgia, serif !important;
+  color: #f6ede2 !important;
+  text-shadow: 0 2px 18px rgba(196, 30, 42, 0.48), 0 0 2px rgba(196, 30, 42, 0.65) !important;
+  animation: candleFlicker 6.5s infinite;
+}
+
+h1:hover, h2:hover, .section-header h2:hover {
+  animation: titleGlitch 0.35s steps(2, end);
+}
+
+@keyframes candleFlicker {
+  0%, 100% { opacity: 1; }
+  49% { opacity: 0.95; }
+  51% { opacity: 0.78; }
+  53% { opacity: 1; }
+}
+
+@keyframes titleGlitch {
+  0% { transform: translate(0); text-shadow: -2px 0 #c41e2a, 2px 0 #3f4654; }
+  33% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ff2a39, -2px 0 #5b6475; }
+  66% { transform: translate(2px, -1px); text-shadow: -1px 0 #8f0f1a, 1px 0 #ebe3d6; }
+  100% { transform: translate(0); }
+}
+
+/* منطقة القراءة (.reader-article) مريحة جداً للعين */
+.reader-article {
+  position: relative;
+  z-index: 1;
+  background: rgba(18, 12, 14, 0.82) !important;
+  border: 1px solid rgba(143, 15, 26, 0.32) !important;
+  border-radius: 16px;
+  padding: clamp(18px, 4vw, 34px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62), inset 0 2px 0 rgba(196, 30, 42, 0.38);
+}
+
+.reader-article p {
+  color: #ebe3d6 !important;
+  font-family: "Cairo", "Segoe UI", Tahoma, sans-serif !important;
+  font-size: clamp(15.5px, 1.8vw, 17.5px) !important;
+  line-height: 2.05 !important;
+  letter-spacing: 0.01em;
+}
+
+/* مؤثرات انتقال الأيقونات وأزرار القائمة */
+nav a,
+nav button,
+.mobile-menu-btn,
+.nav-admin-link {
+  position: relative;
+  transition:
+    color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.32s ease,
+    transform 0.36s cubic-bezier(0.68, -0.35, 0.27, 1.35),
+    box-shadow 0.35s ease !important;
+}
+
+nav a svg,
+nav button svg,
+.mobile-menu-btn svg,
+.nav-admin-link svg {
+  transition: transform 0.42s cubic-bezier(0.68, -0.35, 0.27, 1.35), filter 0.35s ease, color 0.3s ease !important;
+}
+
+nav a:hover,
+nav button:hover,
+.mobile-menu-btn:hover,
+.nav-admin-link:hover {
+  color: #fff2e8 !important;
+  transform: translateY(-2px);
+  text-shadow: 0 0 14px rgba(196, 30, 42, 0.72);
+}
+
+nav a:hover svg,
+nav button:hover svg,
+.mobile-menu-btn:hover svg,
+.nav-admin-link:hover svg {
+  color: #ff4757 !important;
+  transform: scale(1.22) rotate(-6deg);
+  filter: drop-shadow(0 0 10px rgba(255, 56, 70, 0.9));
+  animation: iconPossess 0.45s ease;
+}
+
+nav a.active,
+nav button.active,
+nav a[aria-current="page"] {
+  color: #fff6ee !important;
+  background: linear-gradient(135deg, rgba(143, 15, 26, 0.5), rgba(74, 6, 11, 0.7)) !important;
+  box-shadow: 0 0 22px rgba(196, 30, 42, 0.38) !important;
+  border-radius: 12px;
+}
+
+@keyframes iconPossess {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.28) rotate(-10deg); }
+  50% { transform: scale(1.15) rotate(8deg); }
+  75% { transform: scale(1.24) rotate(-4deg); }
+  100% { transform: scale(1.22) rotate(-6deg); }
+}
+
+/* لمسة دم خفيفة للفوتر */
+.footer-grid {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(196, 30, 42, 0.35);
+  box-shadow: 0 -18px 40px rgba(143, 15, 26, 0.14);
+}
