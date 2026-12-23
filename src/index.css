@@ -1732,9 +1732,6 @@ button {
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-.reader-article {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220'%3E%3Ctext x='160' y='110' text-anchor='middle' transform='rotate(-30 160 110)' font-size='14' fill='white' fill-opacity='0.08'%3Ealmawaraiyat-stories.vercel.app%3C/text%3E%3C/svg%3E");
-}
 
 .reader-article::after {
   content: "© 2026 الماورائيات — جميع الحقوق محفوظة، ويُمنع النقل دون إذن";
@@ -1743,64 +1740,4 @@ button {
   font-size: 0.8rem;
   text-align: center;
   opacity: 0.6;
-}
-import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-
-const box = { width: '100%', padding: '0.7rem', marginBottom: '0.6rem', background: 'var(--bg-surface)', color: 'var(--ink-primary)', border: '1px solid var(--border-medium)', borderRadius: 8, font: 'inherit' };
-
-export default function Reviews({ storyId }) {
-  const [list, setList] = useState([]);
-  const [name, setName] = useState('');
-  const [comment, setComment] = useState('');
-  const [rating, setRating] = useState(5);
-  const [msg, setMsg] = useState('');
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    if (!supabase) return;
-    supabase.from('reviews').select('*').eq('story_id', storyId).eq('approved', true)
-      .order('created_at', { ascending: false })
-      .then(({ data }) => setList(data || []));
-  }, [storyId]);
-
-  if (!supabase) return null;
-
-  const send = async (e) => {
-    e.preventDefault();
-    if (!name.trim() || !comment.trim()) return;
-    setBusy(true);
-    const { error } = await supabase.from('reviews')
-      .insert({ story_id: storyId, name: name.trim(), comment: comment.trim(), rating });
-    setBusy(false);
-    if (error) return setMsg('حصل خطأ، حاول تاني.');
-    setComment('');
-    setMsg('شكرًا! تعليقك هيظهر بعد المراجعة.');
-  };
-
-  const avg = list.length ? (list.reduce((s, r) => s + r.rating, 0) / list.length).toFixed(1) : null;
-
-  return (
-    <section style={{ maxWidth: 700, margin: '2rem auto', padding: '0 1rem' }}>
-      <h2>التعليقات والتقييم {avg && `(★ ${avg} من ${list.length})`}</h2>
-      <form onSubmit={send}>
-        <div>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} type="button" onClick={() => setRating(n)} aria-label={`${n} من 5`}
-              style={{ background: 'none', border: 0, fontSize: '1.8rem', cursor: 'pointer', color: n <= rating ? 'var(--accent-amber)' : 'var(--ink-muted)' }}>★</button>
-          ))}
-        </div>
-        <input style={box} placeholder="اسمك" maxLength={40} required value={name} onChange={(e) => setName(e.target.value)} />
-        <textarea style={box} placeholder="رأيك في القصة" rows={4} maxLength={1000} required value={comment} onChange={(e) => setComment(e.target.value)} />
-        <button className="btn btn-primary" disabled={busy}>{busy ? 'جاري الإرسال...' : 'إرسال'}</button>
-        <p>{msg}</p>
-      </form>
-      {list.map((r) => (
-        <div key={r.id} style={box}>
-          <strong>{r.name}</strong> {'★'.repeat(r.rating)}
-          <p>{r.comment}</p>
-        </div>
-      ))}
-    </section>
-  );
 }
