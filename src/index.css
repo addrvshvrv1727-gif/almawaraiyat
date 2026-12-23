@@ -1741,3 +1741,517 @@ button {
   text-align: center;
   opacity: 0.6;
 }
+
+/* ==========================================
+   ALMAWARIYAT — THE HAUNTED ARCHIVE
+   Cinematic Horror Design System
+   ========================================== */
+
+:root {
+  --ma-bg: #090909;
+  --ma-surface: #11100f;
+  --ma-surface-2: #171513;
+  --ma-gold: #c69a53;
+  --ma-gold-light: #e2bd7d;
+  --ma-red: #710d12;
+  --ma-red-glow: rgba(113, 13, 18, .18);
+  --ma-text: #e8e1d5;
+  --ma-muted: #969087;
+  --ma-border: rgba(198, 154, 83, .17);
+  --ma-shadow: 0 15px 50px rgba(0,0,0,.55);
+}
+
+/* ===== GLOBAL ATMOSPHERE ===== */
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ma-bg);
+}
+
+body {
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(99, 52, 25, .10),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 100% 75%,
+      rgba(91, 8, 15, .07),
+      transparent 45%
+    ),
+    var(--ma-bg) !important;
+
+  color: var(--ma-text);
+  overflow-x: hidden;
+}
+
+/* Cinematic edge lighting */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 45%,
+      rgba(0,0,0,.28) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.08),
+      transparent 20%,
+      transparent 80%,
+      rgba(0,0,0,.25)
+    );
+
+  opacity: .85;
+}
+
+/* Subtle haunted red marks at top */
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  z-index: 20;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(76,0,5,.65),
+      rgba(76,0,5,.12) 35%,
+      transparent
+    );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent
+  );
+
+  opacity: .48;
+}
+
+/* Keep the interface above atmosphere */
+
+header,
+nav,
+main,
+footer,
+section,
+.container {
+  position: relative;
+}
+
+/* ===== NAVIGATION ===== */
+
+.navbar {
+  background: rgba(10,10,10,.88) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid var(--ma-border) !important;
+
+  box-shadow:
+    0 8px 35px rgba(0,0,0,.35);
+}
+
+.navbar::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(198,154,83,.55),
+    transparent
+  );
+}
+
+.navbar svg {
+  transition: .35s ease;
+}
+
+.navbar svg:hover {
+  filter: drop-shadow(0 0 8px var(--ma-gold));
+}
+
+/* ===== BRAND ===== */
+
+.logo,
+.site-logo {
+  color: var(--ma-gold-light);
+  text-shadow: 0 0 20px rgba(198,154,83,.15);
+  letter-spacing: 1px;
+}
+
+/* ===== HERO SECTION ===== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #0b0908;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.90),
+      rgba(0,0,0,.48),
+      rgba(0,0,0,.80)
+    ),
+    linear-gradient(
+      0deg,
+      #090909,
+      transparent 50%,
+      rgba(0,0,0,.25)
+    );
+
+  pointer-events: none;
+}
+
+.hero h1 {
+  color: var(--ma-text);
+
+  text-shadow:
+    0 4px 25px rgba(0,0,0,.8),
+    0 0 35px rgba(198,154,83,.12);
+}
+
+.hero p {
+  color: #c6beb2;
+  line-height: 2;
+}
+
+/* ===== SECTION HEADINGS ===== */
+
+.section-title {
+  color: var(--ma-gold-light);
+
+  text-shadow:
+    0 2px 15px rgba(198,154,83,.15);
+
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 2px;
+  margin-top: 13px;
+
+  background: linear-gradient(
+    90deg,
+    var(--ma-gold),
+    transparent
+  );
+}
+
+/* ===== STORY CARDS ===== */
+
+.story-card,
+.book-card,
+.card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(27,24,21,.97),
+      rgba(13,13,13,.98)
+    ) !important;
+
+  border: 1px solid var(--ma-border) !important;
+  border-radius: 13px !important;
+
+  overflow: hidden;
+
+  box-shadow: 0 8px 30px rgba(0,0,0,.28);
+
+  transition:
+    transform .4s ease,
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+
+.story-card:hover,
+.book-card:hover,
+.card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(198,154,83,.48) !important;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.55),
+    0 0 25px rgba(113,13,18,.09);
+}
+
+/* Story cover */
+
+.story-card img,
+.book-card img {
+  transition: transform .7s ease;
+}
+
+.story-card:hover img,
+.book-card:hover img {
+  transform: scale(1.035);
+}
+
+/* ===== BUTTONS ===== */
+
+.btn {
+  transition: all .3s ease;
+  border-radius: 9px;
+}
+
+.btn-primary {
+  background:
+    linear-gradient(
+      135deg,
+      #d1a35d,
+      #aa7838
+    ) !important;
+
+  color: #17110a !important;
+
+  border: 1px solid rgba(255,218,158,.25);
+
+  box-shadow:
+    0 5px 20px rgba(198,154,83,.16);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background:
+    linear-gradient(
+      135deg,
+      #e4bd7d,
+      #bd8b49
+    ) !important;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 25px rgba(198,154,83,.27);
+}
+
+.btn:not(.btn-primary) {
+  border: 1px solid var(--ma-border);
+  background: rgba(255,255,255,.025);
+  color: var(--ma-text);
+}
+
+.btn:not(.btn-primary):hover {
+  border-color: var(--ma-gold);
+  color: var(--ma-gold-light);
+  background: rgba(198,154,83,.07);
+}
+
+/* ===== READING EXPERIENCE ===== */
+
+.story-content,
+.reader-content,
+.prose {
+  color: #e5dfd5;
+
+  line-height: 2.15;
+  letter-spacing: .12px;
+
+  font-size: 19px;
+}
+
+.story-content p,
+.reader-content p,
+.prose p {
+  margin-bottom: 1.65em;
+}
+
+/* Reading toolbar */
+
+.reader-toolbar {
+  background: rgba(20,18,16,.94);
+  border-top: 1px solid var(--ma-border);
+  border-bottom: 1px solid var(--ma-border);
+
+  backdrop-filter: blur(15px);
+}
+
+/* Reading controls */
+
+.reader-toolbar button {
+  border: 1px solid var(--ma-border);
+  background: rgba(255,255,255,.035);
+  color: var(--ma-text);
+
+  transition: .25s ease;
+}
+
+.reader-toolbar button:hover,
+.reader-toolbar button.active {
+  color: var(--ma-gold-light);
+  border-color: var(--ma-gold);
+  background: rgba(198,154,83,.09);
+}
+
+/* Reading selection */
+
+::selection {
+  background: rgba(142,26,31,.65);
+  color: white;
+}
+
+/* ===== STORY DETAILS ===== */
+
+.story-meta {
+  color: var(--ma-muted);
+  font-size: .88rem;
+}
+
+.story-category {
+  color: var(--ma-gold);
+}
+
+.story-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ma-border),
+    transparent
+  );
+}
+
+/* ===== LINKS ===== */
+
+a {
+  color: inherit;
+  transition: color .25s ease;
+}
+
+a:hover {
+  color: var(--ma-gold-light);
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+  background: #080808;
+  border-top: 1px solid var(--ma-border);
+}
+
+footer a:hover {
+  color: var(--ma-gold);
+}
+
+/* ===== SCROLLBAR ===== */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #49351f;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ma-gold);
+}
+
+/* ===== ATMOSPHERIC ANIMATIONS ===== */
+
+@keyframes lanternGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(198,154,83,.15));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 10px rgba(198,154,83,.45));
+  }
+}
+
+.site-logo svg {
+  animation: lanternGlow 4s ease-in-out infinite;
+}
+
+@keyframes softReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-card {
+  animation: softReveal .65s ease both;
+}
+
+/* ===== MOBILE OPTIMIZATION ===== */
+
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: 540px;
+  }
+
+  .hero h1 {
+    line-height: 1.5;
+  }
+
+  .story-content,
+  .reader-content,
+  .prose {
+    font-size: 18px;
+    line-height: 2.05;
+  }
+
+  .story-card,
+  .book-card {
+    border-radius: 11px !important;
+  }
+
+  body::after {
+    height: 42px;
+    opacity: .32;
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
