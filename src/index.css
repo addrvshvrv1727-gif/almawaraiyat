@@ -2109,3 +2109,97 @@ color: #fff !important;
 background: linear-gradient(90deg, transparent, #c1121f, transparent);
 }
 ::-webkit-scrollbar-thumb { background: #660708; }
+/* =========================================================
+   ألوان «الماورائيات» — دموي × ذهب أثري (بدون أي لون أبيض)
+   ========================================================= */
+
+:root {
+  --bg-void: #070304 !important;
+  --bg-surface: #100709 !important;
+  --bg-elevated: #170a0d !important;
+  --bg-hover: #210e12 !important;
+  --bg-sepia: #160f0a !important;
+  --bg-sepia-elevated: #21160f !important;
+
+  /* حبر رملي-ذهبي دافئ (بديل مريح وفخم للأبيض) */
+  --ink-primary: #d9c4a0 !important;
+  --ink-secondary: #9c8669 !important;
+  --ink-muted: #6e5d4a !important;
+
+  /* التداخل: ذهب أثري + أحمر دموي متخثر */
+  --accent-amber: #c99a4b !important;
+  --accent-amber-bright: #e0b263 !important;
+  --accent-amber-soft: rgba(201, 154, 75, 0.16) !important;
+  --accent-crimson: #b01e2a !important;
+  --accent-crimson-soft: rgba(176, 30, 42, 0.24) !important;
+
+  --border-subtle: rgba(217, 196, 160, 0.08) !important;
+  --border-medium: rgba(201, 154, 75, 0.26) !important;
+  --border-amber: rgba(176, 30, 42, 0.48) !important;
+}
+
+html, body {
+  background-color: var(--bg-void) !important;
+  color: var(--ink-primary) !important;
+}
+
+.navbar {
+  background: rgba(7, 3, 4, 0.9) !important;
+  border-bottom-color: var(--border-medium) !important;
+}
+
+.hero-image {
+  filter: saturate(0.85) brightness(0.82) contrast(1.16) !important;
+}
+
+.hero-scrim {
+  background:
+    linear-gradient(270deg, var(--bg-void) 0%, rgba(16, 7, 9, 0.78) 46%, rgba(42, 8, 12, 0.24) 100%),
+    linear-gradient(180deg, rgba(7, 3, 4, 0.38) 0%, rgba(7, 3, 4, 0.14) 45%, var(--bg-void) 100%) !important;
+}
+
+.featured-spread,
+.story-card,
+.reader-article {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-medium) !important;
+  box-shadow: inset 0 2px 0 var(--accent-crimson), 0 22px 54px rgba(0, 0, 0, 0.9) !important;
+}
+
+.btn-primary {
+  background-color: var(--accent-crimson) !important;
+  color: var(--ink-primary) !important;
+  border-color: var(--accent-amber) !important;
+}
+
+.btn-secondary,
+.nav-admin-link {
+  background-color: var(--bg-elevated) !important;
+  color: var(--accent-amber-bright) !important;
+  border-color: var(--border-medium) !important;
+}
+
+.nav-link.active {
+  background-color: var(--accent-crimson-soft) !important;
+  color: var(--accent-amber-bright) !important;
+  border-color: var(--border-amber) !important;
+}
+
+.intensity-dot.filled {
+  background-color: var(--accent-crimson) !important;
+  box-shadow: 0 0 8px var(--accent-crimson-soft) !important;
+}
+
+.reader-progress-bar {
+  background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber)) !important;
+}
+
+.footer {
+  background-color: #040202 !important;
+  border-top-color: var(--border-medium) !important;
+}
+
+::selection {
+  background: var(--accent-crimson) !important;
+  color: var(--ink-primary) !important;
+}
