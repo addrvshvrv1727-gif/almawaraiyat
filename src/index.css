@@ -1727,4 +1727,348 @@ button {
     text-align: right;
   }
 }      
-  
+  /* =====================================================================
+   ترقية تصميم «الماورائيات» — رعب أدبي سينمائي ثابت + قراءة فائقة الراحة
+   مخصّص 100% لكلاسات موقعك الفعلية (بدون أي وميض أو إضاءة مزعجة)
+   ===================================================================== */
+
+:root {
+  /* أعمق قليلاً مع لمسة دموية راقية متناغمة مع فانوس الزقاق */
+  --bg-void: #070405;
+  --bg-surface: #10090b;
+  --bg-elevated: #170e11;
+  --bg-hover: #211216;
+  --bg-sepia: #1c1510;
+  --bg-sepia-elevated: #261c15;
+
+  /* حبر عظمي دافئ مريح جداً للقراءة الطويلة */
+  --ink-primary: #eee5d8;
+  --ink-secondary: #b7aaa0;
+  --ink-muted: #84776f;
+
+  /* توازن الكهرمان (الفانوس) مع القرمزي الدموي العميق */
+  --accent-amber: #c98b3c;
+  --accent-amber-bright: #e6a957;
+  --accent-crimson: #a81c26;
+  --accent-crimson-bright: #cf2a37;
+  --accent-crimson-soft: rgba(168, 28, 38, 0.22);
+
+  --border-subtle: rgba(238, 229, 216, 0.08);
+  --border-medium: rgba(168, 28, 38, 0.26);
+  --border-amber: rgba(201, 139, 60, 0.44);
+  --shadow-card: 0 22px 52px -20px rgba(0, 0, 0, 0.9);
+  --shadow-elevated: 0 30px 76px -22px rgba(0, 0, 0, 0.95);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* خلفية ثابتة فخمة بعمق دموي داكن وأطراف مظلّلة (بدون وميض) */
+html,
+body {
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  scrollbar-width: thin;
+  scrollbar-color: #7d0e17 #070405;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(118, 16, 24, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 0% 55%, rgba(88, 10, 18, 0.16), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 100% 75%, rgba(88, 10, 18, 0.14), transparent 70%);
+}
+
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #050304; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #320408, #7d0e17 55%, #b51f2b);
+  border-radius: 999px;
+  border: 2px solid #050304;
+}
+
+::selection {
+  background: rgba(168, 28, 38, 0.72);
+  color: #fff6ee;
+}
+
+/* =====================================================
+   1) إصلاح الشريط العلوي (.navbar) وإضافة حد دموي أنيق
+   ===================================================== */
+.navbar {
+  background: rgba(8, 5, 6, 0.78) !important;
+  backdrop-filter: blur(16px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.25) !important;
+  border-bottom: 1px solid rgba(168, 28, 38, 0.28) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.62);
+}
+
+/* لمعة خفيفة على شعار الفانوس عند التمرير */
+.brand-mark {
+  transition: transform 0.36s var(--ease-smooth), filter 0.36s ease;
+}
+.brand:hover .brand-mark {
+  transform: translateY(-2px) rotate(-3deg);
+  filter: drop-shadow(0 0 10px rgba(224, 163, 84, 0.55));
+}
+
+/* =====================================================
+   2) مؤثرات انتقال ناعمة ومترابطة بين الأيقونات والروابط
+   ===================================================== */
+.nav-link,
+.nav-admin-link,
+.mobile-menu-btn,
+.btn,
+.story-card-bookmark,
+.reader-toolbar .btn-icon,
+.footer-links a {
+  position: relative;
+  transition:
+    color 0.28s var(--ease-smooth),
+    background-color 0.28s var(--ease-smooth),
+    border-color 0.28s var(--ease-smooth),
+    transform 0.3s var(--ease-smooth),
+    box-shadow 0.3s var(--ease-smooth) !important;
+}
+
+/* خط سفلي قرمزي-كهرماني ينسحب بسلاسة عند التمرير أو التفعيل */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  left: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent-crimson-bright), var(--accent-amber-bright), transparent);
+  transform: scaleX(0);
+  transition: transform 0.36s var(--ease-smooth);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.active {
+  background: linear-gradient(180deg, rgba(168, 28, 38, 0.26), rgba(90, 12, 18, 0.42)) !important;
+  border-color: rgba(168, 28, 38, 0.42) !important;
+  color: #fff4e8 !important;
+}
+
+/* حركة الأيقونات الداخلية بشكل مستقل عند التمرير */
+.nav-link svg,
+.nav-admin-link svg,
+.mobile-menu-btn svg,
+.btn svg,
+.section-link svg,
+.reader-toolbar .btn-icon svg {
+  transition: transform 0.34s var(--ease-smooth), color 0.28s ease, filter 0.28s ease;
+}
+
+.nav-link:hover svg,
+.nav-admin-link:hover svg,
+.mobile-menu-btn:hover svg {
+  color: var(--accent-crimson-bright);
+  transform: scale(1.16) translateY(-1px);
+  filter: drop-shadow(0 0 8px rgba(207, 42, 55, 0.55));
+}
+
+.btn:hover svg,
+.section-link:hover svg {
+  transform: translateX(-4px); /* حركة للأمام في اتجاه RTL */
+}
+
+.reader-back:hover svg {
+  transform: translateX(4px); /* حركة للرجوع في اتجاه RTL */
+}
+
+/* زر الإعجاب/الحفظ العائم على الكارت */
+.story-card-bookmark:hover {
+  transform: scale(1.12);
+  background: rgba(135, 18, 26, 0.85) !important;
+  border-color: rgba(207, 42, 55, 0.65) !important;
+  box-shadow: 0 0 18px rgba(168, 28, 38, 0.45);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -10px rgba(201, 139, 60, 0.5), 0 0 0 1px rgba(230, 169, 87, 0.35);
+}
+
+.btn-secondary:hover,
+.nav-admin-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168, 28, 38, 0.52) !important;
+  background: rgba(120, 16, 24, 0.22) !important;
+}
+
+/* =====================================================
+   3) تعميق صورة الزقاق في الهيرو (بدون طمس جمالها)
+   ===================================================== */
+.hero-scrim {
+  background:
+    linear-gradient(270deg, rgba(7, 4, 5, 0.94) 0%, rgba(12, 5, 7, 0.72) 48%, rgba(28, 6, 10, 0.22) 100%),
+    linear-gradient(180deg, rgba(7, 4, 5, 0.35) 0%, rgba(7, 4, 5, 0.14) 45%, rgba(7, 4, 5, 0.99) 100%) !important;
+}
+
+.hero-title {
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.95), 0 2px 1px rgba(135, 14, 24, 0.65);
+}
+
+.hero-kicker {
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 14px rgba(201, 139, 60, 0.32);
+}
+
+/* =====================================================
+   4) كروت القصص و«قصة الليلة» بطابع أرشيف رعب فاخر
+   ===================================================== */
+.featured-spread {
+  position: relative;
+  background: linear-gradient(145deg, rgba(20, 11, 14, 0.94), rgba(11, 7, 8, 0.96)) !important;
+  border: 1px solid rgba(168, 28, 38, 0.28) !important;
+  border-top: 2px solid var(--accent-crimson) !important;
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-smooth), border-color 0.4s ease;
+}
+
+.featured-spread:hover {
+  border-color: rgba(207, 42, 55, 0.5) !important;
+}
+
+.story-card {
+  background: linear-gradient(180deg, rgba(19, 11, 14, 0.92), rgba(12, 7, 9, 0.96)) !important;
+  border: 1px solid rgba(238, 229, 216, 0.09) !important;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.38s var(--ease-smooth),
+    border-color 0.38s ease,
+    box-shadow 0.38s ease !important;
+}
+
+.story-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(168, 28, 38, 0.55) !important;
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.96), 0 0 32px -12px rgba(168, 28, 38, 0.42);
+}
+
+.story-card-cover {
+  transition: transform 0.55s var(--ease-smooth), filter 0.45s ease;
+}
+
+.story-card:hover .story-card-cover {
+  transform: scale(1.06);
+  filter: contrast(1.08) brightness(1.04);
+}
+
+.story-card-vignette {
+  background: linear-gradient(180deg, transparent 42%, rgba(28, 5, 9, 0.45) 75%, rgba(12, 7, 9, 0.96) 100%) !important;
+}
+
+/* مؤشر الرعب (.intensity-dot) بشكل نقاط دم متدرجة */
+.intensity-dot.filled {
+  background: radial-gradient(circle at 35% 30%, #e63946, #8f111c 75%) !important;
+  box-shadow: 0 0 8px rgba(196, 30, 42, 0.55);
+}
+
+/* =====================================================
+   5) إصلاحات صفحة القراءة (أكبر فرق في الراحة والفخامة)
+   ===================================================== */
+/* إزالة تصادم كلام الغلاف مع العنوان في .reader-hero */
+.reader-hero-bg {
+  filter: blur(11px) brightness(0.3) saturate(0.75) !important;
+  transform: scale(1.1) !important;
+}
+
+.reader-hero-scrim {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(28, 5, 9, 0.35), rgba(7, 4, 5, 0.94) 90%),
+    linear-gradient(180deg, rgba(7, 4, 5, 0.62) 0%, rgba(7, 4, 5, 0.42) 45%, rgba(7, 4, 5, 1) 100%) !important;
+}
+
+.reader-title {
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.95);
+}
+
+/* شريط تقدم القراءة بتدرج دموي-كهرماني */
+.reader-progress-bar {
+  background: linear-gradient(90deg, var(--accent-crimson-bright), var(--accent-amber-bright)) !important;
+  box-shadow: 0 0 12px rgba(207, 42, 55, 0.55);
+}
+
+/* قراءة أريح للعين بدون فراغات justify المزعجة في Amiri */
+.reader-article {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+.reader-article p {
+  text-align: right !important;
+  text-justify: auto !important;
+  line-height: 2.15 !important;
+  color: var(--ink-primary);
+}
+
+.reader-article p:first-child {
+  padding-right: 16px;
+  border-right: 2px solid var(--accent-crimson);
+  color: #f6ede0;
+}
+
+/* تمييز حقيقي لوضع القراءة الدافئ (Sepia) */
+.reader-page.theme-sepia {
+  background: #1d1611 !important;
+}
+.reader-page.theme-sepia .reader-article p {
+  color: #e9dcc6 !important;
+}
+.reader-page.theme-sepia .reader-toolbar {
+  background: rgba(29, 22, 17, 0.9) !important;
+  border-color: rgba(201, 139, 60, 0.25) !important;
+}
+
+/* إصلاح التفاف النقطة الفاصلة (.meta-dot) وتنسيق شريط القراءة على الموبايل */
+@media (max-width: 760px) {
+  .reader-toolbar {
+    padding-block: 6px !important;
+  }
+  .reader-toolbar-inner {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    gap: 8px !important;
+    scrollbar-width: none;
+  }
+  .reader-toolbar-inner::-webkit-scrollbar {
+    display: none;
+  }
+  .reader-controls-group {
+    flex-shrink: 0;
+  }
+  .reader-meta-strip {
+    gap: 6px 12px !important;
+  }
+  .reader-meta-strip .meta-dot {
+    display: none !important;
+  }
+}
+
+/* حركة ناعمة لروابط الفوتر */
+.footer {
+  background: linear-gradient(180deg, #070405, #050203) !important;
+  border-top: 1px solid rgba(168, 28, 38, 0.28) !important;
+}
+
+.footer-links a:hover {
+  color: var(--accent-amber-bright) !important;
+  transform: translateX(-4px);
+}
+
+/* احترام إعدادات تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .hero-image {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
