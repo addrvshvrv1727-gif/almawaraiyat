@@ -1,11 +1,9 @@
-/* =========================================================================
+/* ==========================================================================
    الماورائيات — Atmospheric Literary Horror Design System
    Vanilla CSS | Native RTL | Obsidian + Warm Lantern Amber + Antique Bone
-=========================================================================
-*/
+   ========================================================================== */
 
 :root {
-  /* Core Palette */
   --bg-void: #09090b;
   --bg-surface: #111114;
   --bg-elevated: #17171c;
@@ -13,12 +11,10 @@
   --bg-sepia: #16120f;
   --bg-sepia-elevated: #1f1a16;
 
-  /* Ink Colors */
   --ink-primary: #ece5d8;
   --ink-secondary: #aba294;
   --ink-muted: #766f64;
 
-  /* Accents — Antique Oil Lantern Amber & Dried Crimson */
   --accent-amber: #c98b3c;
   --accent-amber-bright: #e0a354;
   --accent-amber-soft: rgba(201, 139, 60, 0.14);
@@ -27,23 +23,19 @@
   --accent-sage: #5c8a6e;
   --accent-sage-soft: rgba(92, 138, 110, 0.16);
 
-  /* Borders & Hairlines */
   --border-subtle: rgba(236, 229, 216, 0.08);
   --border-medium: rgba(236, 229, 216, 0.14);
   --border-amber: rgba(201, 139, 60, 0.32);
 
-  /* Typography */
   --font-display: 'Amiri', Georgia, serif;
   --font-body: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Layout & Spacing */
   --container-max: 1220px;
   --nav-height: 76px;
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;
 
-  /* Transitions & Shadows */
   --shadow-card: 0 18px 44px -20px rgba(0, 0, 0, 0.85);
   --shadow-elevated: 0 28px 70px -24px rgba(0, 0, 0, 0.92);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -76,7 +68,6 @@ body {
   position: relative;
 }
 
-/* Subtle analog film grain texture for tactile literary warmth */
 body::before {
   content: '';
   position: fixed;
@@ -117,26 +108,26 @@ button {
   outline-offset: 2px;
 }
 
-/* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg-void);
 }
+
 ::-webkit-scrollbar-thumb {
   background: #27272e;
   border-radius: 999px;
   border: 2px solid var(--bg-void);
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #3a352f;
 }
 
-/* ==========================================================================
-   Layout Utilities
-   ========================================================================== */
+/* Layout Utilities */
 
 .app-shell {
   min-height: 100vh;
@@ -209,7 +200,6 @@ button {
   transform: translateX(-3px);
 }
 
-/* Ornamental divider */
 .ornament-divider {
   display: flex;
   align-items: center;
@@ -228,9 +218,7 @@ button {
   background: linear-gradient(90deg, transparent, var(--border-amber), transparent);
 }
 
-/* ==========================================================================
-   Buttons
-   ========================================================================== */
+/* Buttons */
 
 .btn {
   display: inline-flex;
@@ -334,9 +322,7 @@ button {
   background: var(--accent-amber-soft);
 }
 
-/* ==========================================================================
-   Navbar
-   ========================================================================== */
+/* Navbar */
 
 .navbar {
   position: sticky;
@@ -469,9 +455,7 @@ button {
   display: flex;
 }
 
-/* ==========================================================================
-   Hero Section
-   ========================================================================== */
+/* Hero Section */
 
 .hero {
   position: relative;
@@ -507,7 +491,6 @@ button {
   }
 }
 
-/* Directional RTL scrim: dense obsidian on right behind text, opens up toward lantern on left */
 .hero-scrim {
   position: absolute;
   inset: 0;
@@ -598,9 +581,7 @@ button {
   margin-top: 0.25rem;
 }
 
-/* ==========================================================================
-   Featured Story Spotlight
-   ========================================================================== */
+/* Featured Story Spotlight */
 
 .featured-spread {
   display: grid;
@@ -688,9 +669,7 @@ button {
   gap: 1.25rem;
 }
 
-/* ==========================================================================
-   Filter & Search Bar
-   ========================================================================== */
+/* Filter & Search Bar */
 
 .toolbar {
   display: flex;
@@ -781,9 +760,7 @@ button {
   border-color: var(--border-amber);
 }
 
-/* ==========================================================================
-   Story Grid & Cards
-   ========================================================================== */
+/* Story Grid & Cards */
 
 .story-grid {
   display: grid;
@@ -912,7 +889,6 @@ button {
   gap: 0.35rem;
 }
 
-/* Horror intensity meter (subtle 5-flame / dot scale) */
 .intensity-meter {
   display: inline-flex;
   align-items: center;
@@ -934,9 +910,7 @@ button {
   background: var(--accent-amber);
 }
 
-/* ==========================================================================
-   Story Reader Page
-   ========================================================================== */
+/* Story Reader Page */
 
 .reader-progress-track {
   position: fixed;
@@ -958,4 +932,100 @@ button {
 .reader-page {
   min-height: calc(100vh - var(--nav-height));
   background: var(--bg-void);
-  transit
+  transition: background-color 0.35s var(--ease-smooth);
+}
+
+.reader-page.theme-sepia {
+  background: var(--bg-sepia);
+}
+
+.reader-hero {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.reader-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.42) saturate(0.85);
+}
+
+.reader-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 9, 11, 0.32) 0%,
+    rgba(9, 9, 11, 0.72) 55%,
+    var(--bg-void) 100%
+  );
+}
+
+.reader-page.theme-sepia .reader-hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 18, 15, 0.35) 0%,
+    rgba(22, 18, 15, 0.76) 55%,
+    var(--bg-sepia) 100%
+  );
+}
+
+.reader-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 820px;
+  margin-inline: auto;
+  padding: 5.5rem 1.5rem 2.6rem;
+}
+
+.reader-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.5rem;
+  transition: color 0.2s;
+}
+
+.reader-back:hover {
+  color: var(--accent-amber-bright);
+}
+
+.reader-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink-primary);
+  margin-top: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.reader-excerpt {
+  font-size: 1.08rem;
+  color: #c8bfb1;
+  line-height: 1.85;
+  margin-bottom: 1.6rem;
+  max-width: 60ch;
+}
+
+.reader-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.reader-toolbar {
+
