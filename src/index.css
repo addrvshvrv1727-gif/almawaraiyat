@@ -1758,3 +1758,33 @@ to { opacity: 1; transform: none; }
 0%, 100% { text-shadow: 0 0 18px rgba(224,163,84,0.55); }
 50% { text-shadow: 0 0 6px rgba(224,163,84,0.2); }
 }
+.hero::before, .hero::after {
+content: "";
+position: absolute;
+inset: 0;
+pointer-events: none;
+z-index: 1;
+}
+.hero::before {
+inset: 0 -50%;
+background:
+radial-gradient(ellipse at 25% 85%, rgba(200,200,215,0.22), transparent 40%),
+radial-gradient(ellipse at 70% 95%, rgba(200,200,215,0.18), transparent 45%);
+animation: fog 14s ease-in-out infinite alternate;
+}
+.hero::after {
+background: rgb(190,205,255);
+opacity: 0;
+animation: lightning 12s infinite;
+}
+@keyframes fog {
+from { transform: translateX(-18%); }
+to { transform: translateX(18%); }
+}
+@keyframes lightning {
+0%, 90%, 94%, 100% { opacity: 0; }
+92% { opacity: 0.18; }
+}
+@media (prefers-reduced-motion: reduce) {
+.hero::before, .hero::after { animation: none; }
+}
