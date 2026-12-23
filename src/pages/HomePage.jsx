@@ -6,6 +6,7 @@ import { getBookmarkedSlugs, toggleBookmark } from '../lib/bookmarks';
 import { STORY_CATEGORIES } from '../data/seedStories';
 import StoryCard from '../components/StoryCard';
 import IntensityMeter from '../components/IntensityMeter';
+import HomeExtras from '../components/HomeExtras';
 
 export default function HomePage() {
   const [stories, setStories] = useState([]);
@@ -263,6 +264,8 @@ export default function HomePage() {
           )}
         </div>
       </section>
+
+      <HomeExtras stories={stories} />
     </>
   );
 }
