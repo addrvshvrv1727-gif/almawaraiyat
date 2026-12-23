@@ -2,29 +2,9 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { BookMarked, Feather, Menu, X } from 'lucide-react';
 
-export function LanternMark() {
-  return (
-    <svg
-      className="brand-mark"
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path d="M16 5H24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M20 5V9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path
-        d="M14 13L20 9L26 13L24 31H16L14 13Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M12.5 34H27.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="20" cy="21" r="3.4" fill="currentColor" opacity="0.92" />
-      <circle cx="20" cy="21" r="6" fill="currentColor" opacity="0.16" />
-    </svg>
-  );
-}
+import LivingRiftLogo, { LivingRiftMark } from './LivingRiftLogo';
+
+export const LanternMark = LivingRiftMark;
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,13 +14,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <Link to="/" className="brand" onClick={closeMenu} id="brand-home-link">
-          <LanternMark />
-          <div className="brand-text">
-            <span className="brand-name">الماورائيات</span>
-            <span className="brand-tagline">أرشيف الرعب والغموض</span>
-          </div>
-        </Link>
+        <LivingRiftLogo to="/" onClick={closeMenu} id="brand-home-link" size="nav" />
 
         <nav className="nav-links" aria-label="التنقل الرئيسي">
           <NavLink
