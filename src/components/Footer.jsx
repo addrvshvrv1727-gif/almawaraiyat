@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { LanternMark } from './Navbar';
+import LivingRiftLogo from './LivingRiftLogo';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -9,13 +9,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <Link to="/" className="brand">
-              <LanternMark />
-              <div className="brand-text">
-                <span className="brand-name">الماورائيات</span>
-                <span className="brand-tagline">أرشيف الرعب والغموض</span>
-              </div>
-            </Link>
+            <LivingRiftLogo to="/" size="footer" />
             <p className="footer-desc">
               مساحة عربية مخصصة لحكايات الظل، البيوت المسكونة، والقصص التي يُفضَّل قراءتها بعد
               منتصف الليل بهدوء... مع إضاءة خافتة.
