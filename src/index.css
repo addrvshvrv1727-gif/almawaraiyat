@@ -1732,3 +1732,15 @@ button {
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
+.reader-article {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220'%3E%3Ctext x='160' y='110' text-anchor='middle' transform='rotate(-30 160 110)' font-size='14' fill='white' fill-opacity='0.08'%3Ealmawaraiyat-stories.vercel.app%3C/text%3E%3C/svg%3E");
+}
+
+.reader-article::after {
+  content: "© 2026 الماورائيات — جميع الحقوق محفوظة، ويُمنع النقل دون إذن";
+  display: block;
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  text-align: center;
+  opacity: 0.6;
+}
