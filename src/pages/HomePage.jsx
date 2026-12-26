@@ -16,7 +16,7 @@ export default function HomePage() {
   const [bookmarkedSlugs, setBookmarkedSlugs] = useState(() => getBookmarkedSlugs());
 
   useEffect(() => {
-    document.title = 'الماورائيات — أرشيف قصص الرعب والغموض';
+    document.title = 'قصص الماورائيات — قصص رعب مصرية وعربية وأرشيف الغموض';
     let active = true;
     fetchPublishedStories()
       .then((data) => {
